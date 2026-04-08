@@ -7,7 +7,7 @@ let items = [];
 
 // Home Route
 app.get('/', (req, res) => {
-    res.send("Inventory v2 - Add & Update Stock");
+    res.send("Inventory v3 - Add, Update & Low Stock Alert");
 });
 
 // Add Stock
@@ -22,6 +22,12 @@ app.put('/update/:index', (req, res) => {
     const index = req.params.index;
     items[index] = req.body;
     res.send("Item updated successfully");
+});
+
+// Low Stock Alert
+app.get('/low-stock', (req, res) => {
+    const lowStockItems = items.filter(item => item.qty < 5);
+    res.json(lowStockItems);
 });
 
 app.listen(3000, () => {
